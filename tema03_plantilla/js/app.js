@@ -44,14 +44,38 @@ function ejercicio1() {
 function ejercicio2() {
   console.log("--- Ejercicio 2 · Conversiones explícitas ---");
 
-  // Ejemplo: una conversión, tu predicción y el resultado con su tipo
-  const a = String(123);   // espero [tu predicción]
+  // Antes de probar cada conversión, escribo lo que creo que va a salir.
+  // Espero que String(123) devuelva "123".
+  const a = String(123);
   console.log("String(123) →", a, typeof a);
 
-  // TODO: el resto de conversiones obligatorias, cada una con su «espero …»:
-  //       Number("123"), Number("12abc"), Number(""), Number(true),
-  //       Boolean(0), Boolean("texto") y Boolean("").
-  // TODO: muestra en la consola el resultado y el typeof de cada una.
+  // Espero que Number("123") devuelva 123.
+  const b = Number("123");
+  console.log('Number("123") →', b, typeof b);
+
+  // Espero que Number("12abc") devuelva 12.
+  const c = Number("12abc");
+  console.log('Number("12abc") →', c, typeof c);
+
+  // Espero que Number("") devuelva 0.
+  const d = Number("");
+  console.log('Number("") →', d, typeof d);
+
+  // Espero que Number(true) devuelva 1.
+  const e = Number(true);
+  console.log("Number(true) →", e, typeof e);
+
+  // Espero que Boolean(0) devuelva false.
+  const f = Boolean(0);
+  console.log("Boolean(0) →", f, typeof f);
+
+  // Espero que Boolean("texto") devuelva false.
+  const g = Boolean("texto");
+  console.log('Boolean("texto") →', g, typeof g);
+
+  // Espero que Boolean("") devuelva false.
+  const h = Boolean("");
+  console.log('Boolean("") →', h, typeof h);
 }
 
 

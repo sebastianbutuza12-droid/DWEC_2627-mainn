@@ -1,57 +1,50 @@
 # Tarea 3 · Variables, tipos y conversiones
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Eduard Sebastian Butuza · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 3.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema03`.
-> 2. `index.html` trae la card del ejercicio 1 como modelo: cópiala para los ejercicios 2, 3 y 4.
-> 3. `js/app.js` trae una función por ejercicio: escribe tu código donde pone `TODO`.
-> 4. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 5. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live**, abrir la consola con F12 y pulsar «Ejecutar» en cada ejercicio.]
+En esta carpeta está la página de la tarea sobre variables y conversiones. Se puede abrir `index.html` con Live Preview en VS Code. Para ver los resultados, se abre la consola con F12 y se pulsa «Ejecutar» en cada ejercicio.
 
 ## Capturas
 
 ### a) La página entera
 
-<img src="capturas/a-pagina.png" alt="La página entera con mi nombre en la navbar" width="600">
+<img src="capturas/a-pagina.png" alt="Página completa con el nombre y los cuatro ejercicios" width="600">
 
-[Qué se ve: tu nombre en la navbar, las cuatro cards y los fallos de predicción marcados.]
+Se ven mi nombre en la parte de arriba, los cuatro ejercicios y las predicciones que fallé.
 
 ### b) Consola del ejercicio 1
 
 ![Consola del ejercicio 1](capturas/b-consola-ej1.png)
 
-[Qué se ve, en una o dos líneas.]
+Se ven los valores y tipos de las variables, incluido el caso de `null` y el cambio de `curso`.
 
 ### c) Consola del ejercicio 2
 
 ![Consola del ejercicio 2](capturas/c-consola-ej2.png)
 
-[Qué se ve, en una o dos líneas.]
+Se ven las conversiones con `String()`, `Number()` y `Boolean()`.
 
 ### d) Consola del ejercicio 3
 
 ![Consola del ejercicio 3](capturas/d-consola-ej3.png)
 
-[Qué se ve, en una o dos líneas.]
+Se ven los resultados de las operaciones y las comparaciones con `==` y `===`.
 
 ### e) Consola del ejercicio 4, con el error de la const
 
 ![Consola del ejercicio 4 con el error de la const](capturas/e-consola-ej4.png)
 
-[Qué se ve, en una o dos líneas.]
+Se ve el error que sale al cambiar una constante y el resultado de las dos formas de crear la ficha.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué conversiones te resultaron más intuitivas y cuáles te sorprendieron? Pon ejemplos concretos de tus tablas.]
+Me sorprendió que `Number("12abc")` salga como `NaN`, porque empieza por números. También vi que al sumar texto y números se juntan, por ejemplo, `"5" + 2` da `"52"`. En cambio, al multiplicar, JavaScript convierte el texto en número. Con `Boolean("texto")` sale `true`, porque el texto no está vacío. El ejercicio me ayudó a ver mejor la diferencia entre `==` y `===`.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- [Gramática y tipos de JavaScript — MDN](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Grammar_and_types)
+- [Expresiones y operadores — MDN](https://developer.mozilla.org/es/docs/Web/JavaScript/Guide/Expressions_and_operators)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He usado ChatGPT para resolver dudas y revisar el código de los ejercicios. Después comprobé los resultados en la consola del navegador.

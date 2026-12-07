@@ -47,4 +47,4 @@ Me sorprendió que `Number("12abc")` salga como `NaN`, porque empieza por númer
 
 ## Uso de IA
 
-He usado ChatGPT para resolver dudas y revisar el código de los ejercicios. Después comprobé los resultados en la consola del navegador.
+He usado ChatGPT para resolver dudas y revisar el código de los ejercicios

@@ -83,16 +83,38 @@ function ejercicio2() {
 function ejercicio3() {
   console.log("--- Ejercicio 3 · Coerción y comparaciones ---");
 
-  // Ejemplo: una expresión que mezcla tipos
-  console.log('"5" - 2 →', "5" - 2);   // espero [tu predicción]
+  // Espero que "5" - 2 dé 3.
+  console.log('"5" - 2 →', "5" - 2);
 
-  // TODO: cinco expresiones más que mezclen tipos (al menos dos inventadas por ti), cada una con su «espero …».
+  // Espero que "5" + 2 dé 7.
+  console.log('"5" + 2 →', "5" + 2);
 
-  // Ejemplo: la misma pareja comparada con == y con ===
-  console.log('5 == "5" →', 5 == "5");     // espero [tu predicción]
-  console.log('5 === "5" →', 5 === "5");   // espero [tu predicción]
+  // Espero que "5" * 2 dé 10.
+  console.log('"5" * 2 →', "5" * 2);
 
-  // TODO: haz lo mismo con 0 y false, y con null y undefined.
+  // Espero que "10" + 5 dé 15.
+  console.log('"10" + 5 →', "10" + 5);
+
+  // Espero que "8" > 3 dé true.
+  console.log('"8" > 3 →', "8" > 3);
+
+  // Espero que con == el resultado sea true.
+  console.log('5 == "5" →', 5 == "5");
+
+  // Espero que con === el resultado sea false.
+  console.log('5 === "5" →', 5 === "5");
+
+  // Espero que 0 == false dé false.
+  console.log("0 == false →", 0 == false);
+
+  // Espero que 0 === false dé false.
+  console.log("0 === false →", 0 === false);
+
+  // Espero que null == undefined dé true.
+  console.log("null == undefined →", null == undefined);
+
+  // Espero que null === undefined dé false.
+  console.log("null === undefined →", null === undefined);
 }
 
 
@@ -101,18 +123,24 @@ function ejercicio4() {
   console.log("--- Ejercicio 4 · Tu ficha con plantillas de cadena ---");
 
   // Tus datos, con const
-  const nombre = "[Tu nombre]";
-  // TODO: ciclo, curso y una afición, también con const.
+  const nombre = "Eduard Sebastian Butuza";
+  const ciclo = "Desarrollo de Aplicaciones Web";
+  const curso = "2.º DAW";
+  const aficion = "escuchar música";
 
   // Un dato que cambia, con let
-  // TODO: por ejemplo, las horas que has estudiado esta semana. Después súmale algo con +=.
+  let horas = 2;
+  horas += 1;
 
   // La ficha con plantilla de cadena: backticks (`) y ${ }
-  const ficha = `Soy ${nombre}.`;
-  // TODO: completa la ficha con todos tus datos y muéstrala con alert() y en la consola.
+  const ficha = `Soy ${nombre}, estudio ${ciclo}, curso ${curso}, mi afición es ${aficion} y esta semana he estudiado ${horas} horas.`;
+  alert(ficha);
+  console.log("Ficha con plantilla:", ficha);
 
-  // TODO: escribe la misma ficha concatenando con + en una constante fichaConMas y muéstrala en la consola.
-  // TODO: compara las dos con === y muestra el resultado en la consola: tiene que salir true.
+  const fichaConMas = "Soy " + nombre + ", estudio " + ciclo + ", curso " + curso +
+    ", mi afición es " + aficion + " y esta semana he estudiado " + horas + " horas.";
+  console.log("Ficha con +:", fichaConMas);
+  console.log("¿Las dos fichas son iguales?", ficha === fichaConMas);
 
   // Recuerda: el error de dar otro valor a una const se provoca en la consola del navegador, no aquí.
 }

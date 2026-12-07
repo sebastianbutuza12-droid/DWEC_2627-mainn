@@ -20,10 +20,22 @@ function ejercicio1() {
   const edad = 20;   // number
   console.log("edad =", edad, "→", typeof edad);
 
-  // TODO: declara una variable de cada tipo que falta: string, boolean, null, undefined y bigint (como 10n).
-  //       const si no va a cambiar; let para al menos una a la que des valor más tarde.
-  // TODO: muestra en la consola el valor y el typeof de cada una, como en el ejemplo.
-  // TODO: da valor a tu variable let y vuelve a mostrar su typeof.
+  const saludo = "Hola";
+  const activo = true;
+  const nada = null;
+  const sinValor = undefined;
+  const grande = 10n;
+  let curso;
+
+  console.log("saludo =", saludo, "→", typeof saludo);
+  console.log("activo =", activo, "→", typeof activo);
+  console.log("nada =", nada, "→", typeof nada);
+  console.log("sinValor =", sinValor, "→", typeof sinValor);
+  console.log("grande =", grande, "→", typeof grande);
+  console.log("curso antes =", curso, "→", typeof curso);
+
+  curso = "2.º DAW";
+  console.log("curso después =", curso, "→", typeof curso);
 }
 
 

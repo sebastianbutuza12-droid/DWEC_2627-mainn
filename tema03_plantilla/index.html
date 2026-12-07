@@ -44,71 +44,173 @@
 
   <main class="container mb-5">
 
-    <!-- ============================================================
-         EJERCICIO 1 · La card modelo
-         ============================================================ -->
     <section class="card mb-4 shadow-sm">
-
-      <!-- 1) Título del ejercicio -->
       <div class="card-header d-flex align-items-center gap-2">
         <span class="badge text-bg-primary">Ejercicio 1</span>
         <h2 class="h5 mb-0">Variables y typeof</h2>
       </div>
-
       <div class="card-body">
-
-        <!-- 2) El código: cuando termines, copia aquí tu función ejercicio1() de js/app.js.
-                Si tu código lleva los signos < o >, escríbelos como &lt; y &gt; -->
+        <p>Declaro variables de varios tipos y miro en la consola qué valor tienen y qué tipo detecta JavaScript.</p>
         <pre class="bg-dark text-light p-3 rounded small mb-4"><code>function ejercicio1() {
   console.log("--- Ejercicio 1 · Variables y typeof ---");
+  const edad = 20;
+  const saludo = "Hola";
+  const activo = true;
+  const nada = null;
+  const sinValor = undefined;
+  const grande = 10n;
+  let curso;
+  curso = "2.º DAW";
 
-  const edad = 20;   // number
   console.log("edad =", edad, "→", typeof edad);
-
-  [aquí va el resto de tu código]
+  console.log("saludo =", saludo, "→", typeof saludo);
+  console.log("activo =", activo, "→", typeof activo);
+  console.log("nada =", nada, "→", typeof nada);
+  console.log("sinValor =", sinValor, "→", typeof sinValor);
+  console.log("grande =", grande, "→", typeof grande);
+  console.log("curso =", curso, "→", typeof curso);
 }</code></pre>
-
-        <!-- 3) La tabla «Espero / Sale», rellenada a mano.
-                Una fila por variable. Si te equivocas, añade en la columna «Sale» el badge:
-                <span class="badge text-bg-danger">Fallé</span> -->
         <div class="table-responsive">
           <table class="table table-sm table-striped align-middle mb-2">
-            <thead class="table-primary">
-              <tr><th scope="col">Variable</th><th scope="col">Valor</th><th scope="col">Espero</th><th scope="col">Sale</th></tr>
-            </thead>
+            <thead class="table-primary"><tr><th>Variable</th><th>Valor</th><th>Espero</th><th>Sale</th></tr></thead>
             <tbody>
-              <tr><th scope="row">edad</th><td><code>20</code></td><td><code>number</code></td><td><code>number</code></td></tr>
-              <tr><th scope="row">[variable]</th><td><code>[valor]</code></td><td><code>[lo que esperas]</code></td><td><code>[lo que sale]</code></td></tr>
+              <tr><th>edad</th><td><code>20</code></td><td><code>number</code></td><td><code>number</code></td></tr>
+              <tr><th>saludo</th><td><code>"Hola"</code></td><td><code>string</code></td><td><code>string</code></td></tr>
+              <tr><th>activo</th><td><code>true</code></td><td><code>boolean</code></td><td><code>boolean</code></td></tr>
+              <tr><th>nada</th><td><code>null</code></td><td><code>null</code> <span class="badge text-bg-danger">Fallé</span></td><td><code>object</code></td></tr>
+              <tr><th>sinValor</th><td><code>undefined</code></td><td><code>undefined</code></td><td><code>undefined</code></td></tr>
+              <tr><th>grande</th><td><code>10n</code></td><td><code>bigint</code></td><td><code>bigint</code></td></tr>
+              <tr><th>curso</th><td><code>"2.º DAW"</code></td><td><code>string</code></td><td><code>string</code></td></tr>
             </tbody>
           </table>
         </div>
-
-        <!-- 4) Tu explicación -->
-        <p class="small mb-0"><strong>El caso de null:</strong> [explica en una línea qué pasa con typeof null]</p>
+        <p class="small mb-0"><strong>El caso de null:</strong> Aunque su valor sea <code>null</code>, <code>typeof null</code> devuelve <code>object</code>. Es una rareza antigua de JavaScript.</p>
       </div>
-
-      <!-- 5) El botón. onclick="ejercicio1()" hace que, al pulsarlo, se ejecute la función ejercicio1() de js/app.js.
-              Cómo funciona lo veremos más adelante, con los eventos. De momento, cópialo tal cual y cambia solo el número. -->
-      <div class="card-footer">
-        <button type="button" class="btn btn-primary" onclick="ejercicio1()">
-          <i class="bi bi-play-fill"></i> Ejecutar ejercicio 1
-        </button>
-        <span class="small text-body-secondary ms-2">El resultado sale en la consola (F12).</span>
-      </div>
+      <div class="card-footer"><button type="button" class="btn btn-primary" onclick="ejercicio1()"><i class="bi bi-play-fill"></i> Ejecutar ejercicio 1</button><span class="small text-body-secondary ms-2">El resultado sale en la consola (F12).</span></div>
     </section>
 
-    <!-- ============================================================
-         EJERCICIOS 2, 3 Y 4 · Los haces tú
-         Copia la card del ejercicio 1 entera (desde <section> hasta </section>), pégala aquí debajo
-         y cambia en cada copia:
-           · el número y el título;
-           · el código del bloque <pre><code>;
-           · las columnas de la tabla:
-               Ejercicio 2 → Conversión / Espero / Sale
-               Ejercicio 3 → Expresión / Espero / Sale, y tu frase sobre cuándo manda la cadena y cuándo el número
-               Ejercicio 4 → tu ficha, y el error de la const dentro de un <div class="alert alert-danger">
-           · el botón: onclick="ejercicio2()", onclick="ejercicio3()"…
-         ============================================================ -->
+    <section class="card mb-4 shadow-sm">
+      <div class="card-header d-flex align-items-center gap-2">
+        <span class="badge text-bg-primary">Ejercicio 2</span>
+        <h2 class="h5 mb-0">Conversiones explícitas</h2>
+      </div>
+      <div class="card-body">
+        <p>Convierto valores con <code>String()</code>, <code>Number()</code> y <code>Boolean()</code>.</p>
+        <pre class="bg-dark text-light p-3 rounded small mb-4"><code>function ejercicio2() {
+  console.log("--- Ejercicio 2 · Conversiones explícitas ---");
+  const a = String(123);
+  console.log('String(123) →', a, typeof a);
+  const b = Number("123");
+  console.log('Number("123") →', b, typeof b);
+  const c = Number("12abc");
+  console.log('Number("12abc") →', c, typeof c);
+  const d = Number("");
+  console.log('Number("") →', d, typeof d);
+  const e = Number(true);
+  console.log('Number(true) →', e, typeof e);
+  const f = Boolean(0);
+  console.log('Boolean(0) →', f, typeof f);
+  const g = Boolean("texto");
+  console.log('Boolean("texto") →', g, typeof g);
+  const h = Boolean("");
+  console.log('Boolean("") →', h, typeof h);
+}</code></pre>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-2">
+            <thead class="table-primary"><tr><th>Conversión</th><th>Espero</th><th>Sale</th></tr></thead>
+            <tbody>
+              <tr><th><code>String(123)</code></th><td><code>"123"</code></td><td><code>"123" (string)</code></td></tr>
+              <tr><th><code>Number("123")</code></th><td><code>123</code></td><td><code>123 (number)</code></td></tr>
+              <tr><th><code>Number("12abc")</code></th><td><code>12</code> <span class="badge text-bg-danger">Fallé</span></td><td><code>NaN (number)</code></td></tr>
+              <tr><th><code>Number("")</code></th><td><code>0</code></td><td><code>0 (number)</code></td></tr>
+              <tr><th><code>Number(true)</code></th><td><code>1</code></td><td><code>1 (number)</code></td></tr>
+              <tr><th><code>Boolean(0)</code></th><td><code>false</code></td><td><code>false (boolean)</code></td></tr>
+              <tr><th><code>Boolean("texto")</code></th><td><code>false</code> <span class="badge text-bg-danger">Fallé</span></td><td><code>true (boolean)</code></td></tr>
+              <tr><th><code>Boolean("")</code></th><td><code>false</code></td><td><code>false (boolean)</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card-footer"><button type="button" class="btn btn-primary" onclick="ejercicio2()"><i class="bi bi-play-fill"></i> Ejecutar ejercicio 2</button><span class="small text-body-secondary ms-2">El resultado sale en la consola (F12).</span></div>
+    </section>
+
+    <section class="card mb-4 shadow-sm">
+      <div class="card-header d-flex align-items-center gap-2">
+        <span class="badge text-bg-primary">Ejercicio 3</span>
+        <h2 class="h5 mb-0">Coerción y comparaciones</h2>
+      </div>
+      <div class="card-body">
+        <p>Pruebo qué pasa cuando una operación mezcla texto y números, y comparo valores con <code>==</code> y <code>===</code>.</p>
+        <pre class="bg-dark text-light p-3 rounded small mb-4"><code>function ejercicio3() {
+  console.log("--- Ejercicio 3 · Coerción y comparaciones ---");
+  console.log('"5" - 2 →', "5" - 2);
+  console.log('"5" + 2 →', "5" + 2);
+  console.log('"5" * 2 →', "5" * 2);
+  console.log('"10" + 5 →', "10" + 5);
+  console.log('"8" &gt; 3 →', "8" &gt; 3);
+  console.log('5 == "5" →', 5 == "5");
+  console.log('5 === "5" →', 5 === "5");
+  console.log('0 == false →', 0 == false);
+  console.log('0 === false →', 0 === false);
+  console.log('null == undefined →', null == undefined);
+  console.log('null === undefined →', null === undefined);
+}</code></pre>
+        <div class="table-responsive">
+          <table class="table table-sm table-striped align-middle mb-2">
+            <thead class="table-primary"><tr><th>Expresión</th><th>Espero</th><th>Sale</th></tr></thead>
+            <tbody>
+              <tr><th><code>"5" - 2</code></th><td><code>3</code></td><td><code>3</code></td></tr>
+              <tr><th><code>"5" + 2</code></th><td><code>7</code> <span class="badge text-bg-danger">Fallé</span></td><td><code>"52"</code></td></tr>
+              <tr><th><code>"5" * 2</code></th><td><code>10</code></td><td><code>10</code></td></tr>
+              <tr><th><code>"10" + 5</code></th><td><code>15</code> <span class="badge text-bg-danger">Fallé</span></td><td><code>"105"</code></td></tr>
+              <tr><th><code>"8" &gt; 3</code></th><td><code>true</code></td><td><code>true</code></td></tr>
+              <tr><th><code>5 == "5"</code></th><td><code>true</code></td><td><code>true</code></td></tr>
+              <tr><th><code>5 === "5"</code></th><td><code>false</code></td><td><code>false</code></td></tr>
+              <tr><th><code>0 == false</code></th><td><code>false</code> <span class="badge text-bg-danger">Fallé</span></td><td><code>true</code></td></tr>
+              <tr><th><code>0 === false</code></th><td><code>false</code></td><td><code>false</code></td></tr>
+              <tr><th><code>null == undefined</code></th><td><code>true</code></td><td><code>true</code></td></tr>
+              <tr><th><code>null === undefined</code></th><td><code>false</code></td><td><code>false</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="small mb-0"><strong>Lo que he visto:</strong> Con <code>+</code>, si uno de los valores es texto, se juntan. En las otras operaciones, JavaScript suele convertir el texto en número. <code>==</code> permite comparar valores de distinto tipo y <code>===</code> también comprueba el tipo.</p>
+      </div>
+      <div class="card-footer"><button type="button" class="btn btn-primary" onclick="ejercicio3()"><i class="bi bi-play-fill"></i> Ejecutar ejercicio 3</button><span class="small text-body-secondary ms-2">El resultado sale en la consola (F12).</span></div>
+    </section>
+
+    <section class="card mb-4 shadow-sm">
+      <div class="card-header d-flex align-items-center gap-2">
+        <span class="badge text-bg-primary">Ejercicio 4</span>
+        <h2 class="h5 mb-0">Mi ficha con plantillas de cadena</h2>
+      </div>
+      <div class="card-body">
+        <p>Uso <code>const</code> para los datos que no cambio, <code>let</code> para las horas y una plantilla de cadena para formar la ficha.</p>
+        <pre class="bg-dark text-light p-3 rounded small mb-4"><code>function ejercicio4() {
+  console.log("--- Ejercicio 4 · Mi ficha ---");
+  const nombre = "Eduard Sebastian Butuza";
+  const ciclo = "Desarrollo de Aplicaciones Web";
+  const curso = "2.º DAW";
+  const aficion = "escuchar música";
+  let horas = 2;
+  horas += 1;
+
+  const ficha = `Soy ${nombre}, estudio ${ciclo}, curso ${curso}, mi afición es ${aficion} y esta semana he estudiado ${horas} horas.`;
+  alert(ficha);
+  console.log(ficha);
+
+  const fichaConMas = "Soy " + nombre + ", estudio " + ciclo +
+    ", curso " + curso + ", mi afición es " + aficion +
+    " y esta semana he estudiado " + horas + " horas.";
+  console.log(fichaConMas);
+  console.log("¿Son iguales?", ficha === fichaConMas);
+}</code></pre>
+        <div class="alert alert-danger mb-3">
+          <strong>Error de la const:</strong> si después de declarar una constante intentas cambiar su valor, JavaScript muestra un error. Se puede probar en la consola escribiendo <code>const edadFija = 18;</code> y después <code>edadFija = 19;</code>. El mensaje será parecido a <code>Assignment to constant variable</code>.
+        </div>
+        <p class="small mb-0"><strong>Resultado de la ficha:</strong> las dos formas de escribirla muestran la misma información y la comparación con <code>===</code> devuelve <code>true</code>.</p>
+      </div>
+      <div class="card-footer"><button type="button" class="btn btn-primary" onclick="ejercicio4()"><i class="bi bi-play-fill"></i> Ejecutar ejercicio 4</button><span class="small text-body-secondary ms-2">El resultado sale en la consola (F12).</span></div>
+    </section>
 
   </main>
 

@@ -1,18 +1,8 @@
 # Tarea 9 · Laboratorio de eventos
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Eduard Sebastian Butuza · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
-> **Plantilla de la tarea 9.** Cómo usarla:
->
-> 1. Copia esta carpeta en tu repositorio de DWEC y cámbiale el nombre a `tema09`.
-> 2. `index.html` ya está maquetado: una card por ejercicio. No cambies los `id` ni el `onclick` del primer botón.
-> 3. `js/app.js` trae hechas las funciones que pintan (`anotar1()`, `anotar3()`, `actualizarTotal()`…), `guardarCookie()` y la expresión del DNI como modelo. El resto, con `TODO`.
-> 4. Los eventos, con `addEventListener`. Flechas en los callbacks y, dentro de ellos, `e.target` o `e.currentTarget` en vez de `this`. Nada de `alert()`.
-> 5. Ábrela siempre con Live Server: con doble clic (`file://`) las cookies del ejercicio 6 no se guardan.
-> 6. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
-> 7. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
-
-[Una o dos líneas: qué hay en esta carpeta y cómo se ve. Por ejemplo: abrir la carpeta en VS Code, pulsar **Go Live** y probarla con la consola abierta (F12).]
+Esta carpeta contiene una página con seis ejercicios de eventos, teclado, delegación, expresiones regulares y cookies. Para abrirla, carga la carpeta en VS Code, abre `index.html` con Live Server y prueba los apartados en el navegador.
 
 ## Capturas
 
@@ -20,40 +10,43 @@
 
 <img src="capturas/a-pagina.png" alt="La página recién cargada con mi nombre en la navbar" width="600">
 
-[Qué se ve nada más cargar: tu nombre, las seis cards y el ejercicio 6 sin preferencias guardadas.]
+Se ven mi nombre, los seis ejercicios y el ejercicio 6 sin preferencias guardadas.
 
 ### b) Ejercicios 1 y 2: formas de enganchar un evento y teclado
 
-<img src="capturas/b-ej1-ej2.png" alt="El registro de los cuatro botones y las teclas pulsadas" width="600">
+<img src="capturas/b-ej1-ej2.png" alt="El registro de los botones y las teclas pulsadas" width="600">
 
-[El registro después de pulsar los cuatro botones (y «Solo una vez» dos veces) y una tecla con Mayús. ¿Por qué con `.onclick` sale una línea y con `addEventListener` dos? ¿Qué diferencia hay entre `e.key` y `e.code`? ¿Qué hace `preventDefault()` en la casilla de las cifras?]
+El registro muestra que `.onclick` guarda un solo manejador: al asignarlo otra vez, sustituye al anterior. En cambio, `addEventListener` permite añadir varios manejadores. `e.key` indica la tecla según lo que se escribe (por ejemplo, `A` con Mayús) y `e.code` identifica su posición física (`KeyA`). `preventDefault()` evita que se escriban letras o símbolos en el campo que solo admite cifras.
 
 ### c) Ejercicios 3 y 4: captura, burbujeo y delegación
 
-<img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores al pulsar en interior y la lista de ideas" width="600">
+<img src="capturas/c-ej3-ej4.png" alt="El orden de los manejadores y la lista de ideas" width="600">
 
-[Un clic en «interior» con la captura y «Parar en medio» activados, y la lista con alguna idea nueva tachada. Explica el orden de las líneas, la diferencia entre `target` y `currentTarget`, y por qué las ideas nuevas responden sin haberles puesto ningún manejador.]
+Al pulsar en «interior», la captura baja desde «exterior» hasta «interior»; luego empieza el burbujeo. Como está activado `stopPropagation()` en «medio», el evento se detiene allí y no sigue subiendo. `target` es la caja pulsada y `currentTarget` es la caja cuyo manejador se está ejecutando. La lista usa delegación: un solo manejador en la lista detecta los clics que suben desde cada idea, incluso si se acaba de añadir.
 
 ### d) Ejercicio 5: expresiones regulares
 
-<img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
+<img src="capturas/d-ej5-regex.png" alt="Campos comprobados y teléfonos ocultos" width="600">
 
-[Los cinco campos, con al menos dos correctos y dos incorrectos, y el texto con los teléfonos ocultos. Por qué falla cada uno de los incorrectos, para qué sirven `^` y `$`, y qué pasa si quitas la `g` al ocultar los teléfonos.]
+El DNI y el código postal son válidos. El teléfono falla porque solo tiene una cifra y debe tener nueve, empezando por 6, 7, 8 o 9. La matrícula falla porque necesita cuatro cifras y tres consonantes. `^` marca el inicio del texto y `$` el final, así se comprueba el valor completo. La `g` hace que se busquen todas las coincidencias; sin ella solo se ocultaría el primer teléfono.
 
 ### e) Ejercicio 6: preferencias en cookies
 
-<img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
+<img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con las preferencias guardadas" width="600">
 
-[Después de guardar tu nombre con el tema oscuro y recargar la página. Qué hay en `document.cookie`, qué significa cada atributo de las cookies que guardas y cómo se borran.]
+Después de guardar y recargar, `document.cookie` muestra las preferencias `nombre` y `tema`. El nombre se codifica para guardar sus caracteres correctamente. `max-age` indica cuánto duran (30 días), `path=/` permite usarlas en las páginas del sitio y `SameSite=Lax` limita cuándo se envían desde otros sitios. Para borrarlas, se guarda cada cookie con `max-age=0` y el mismo `path`.
 
 ## Reflexión
 
-[De 5 a 8 líneas: ¿qué tiene que ver el burbujeo con la delegación y qué ganas con ella? ¿Por qué comprobar un formato con una expresión regular en el navegador no basta? ¿Qué guardarías en una cookie y qué no guardarías nunca?]
+El burbujeo hace que el clic suba por los elementos padres. Gracias a eso, puedo usar un solo manejador para toda la lista, también para las ideas nuevas. Las expresiones regulares ayudan a revisar los datos, pero el servidor también debe validarlos. En una cookie guardaría preferencias; nunca contraseñas ni datos bancarios.
 
 ## Fuentes
 
-- [Título de la página](https://enlace-a-la-fuente)
+- [Eventos del DOM (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Events)
+- [Event.preventDefault() (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault)
+- [Expresiones regulares en JavaScript (MDN)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions)
+- [Document.cookie (MDN)](https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie)
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+he usado Chat gpt para ayudarme un poco con el codigo

@@ -77,16 +77,42 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+teclas.addEventListener("keydown", (e) => {
+  tecla.textContent = e.key;
+  codigo.textContent = e.code;
+  marcar(document.querySelector("#mayus"), e.shiftKey);
+  marcar(document.querySelector("#ctrl"), e.ctrlKey);
+  marcar(document.querySelector("#alt"), e.altKey);
+  console.log(`Ejercicio 2 · key: ${e.key}, code: ${e.code}`);
+});
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
+const soloCifras = document.querySelector("#soloCifras");
+const aviso2 = document.querySelector("#aviso2");
+soloCifras.addEventListener("keydown", (e) => {
+  if (e.key.length === 1 && !/[0-9]/.test(e.key) && !e.ctrlKey) {
+    e.preventDefault();
+    aviso2.textContent = `«${e.key}» no es una cifra: no se escribe.`;
+    console.log(`Ejercicio 2 · Se bloqueó ${e.key}; solo se admiten cifras.`);
+  } else {
+    aviso2.textContent = "";
+    console.log(`Ejercicio 2 · Se permitió la tecla ${e.key}.`);
+  }
+});
 
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    limpiarRegistro1();
+    registro3.textContent = "";
+    ultimoEvento = null;
+    teclas.value = "";
+    tecla.textContent = "–";
+    codigo.textContent = "–";
+    marcar(document.querySelector("#mayus"), false);
+    marcar(document.querySelector("#ctrl"), false);
+    marcar(document.querySelector("#alt"), false);
+    console.log("Ejercicio 2 · Escape limpió los registros y las teclas.");
+  }
+});
 
 
 // ============================================================
@@ -111,13 +137,21 @@ function anotar3(e, fase) {
   console.log(`Ejercicio 3 · ${li.textContent}`);
 }
 
-// TODO: a cada caja (#exterior, #medio, #interior: querySelectorAll y forEach) engánchale DOS manejadores de click:
-//       · uno en la fase de captura (true como tercer parámetro) que, si #verCaptura está marcada (checked),
-//         llame a anotar3(e, "captura");
-//       · otro en la de burbujeo (sin tercer parámetro) que llame a anotar3(e, "burbujeo") y que, si #pararEnMedio
-//         está marcada y la caja que escucha es #medio (e.currentTarget.id), pare la propagación con
-//         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
-//         registro3.lastElementChild.append(" → stopPropagation()").
+document.querySelectorAll("#exterior, #medio, #interior").forEach((caja) => {
+  caja.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+    if (pararEnMedio.checked && e.currentTarget.id === "medio") {
+      registro3.lastElementChild.append(" → stopPropagation()");
+      e.stopPropagation();
+    }
+  });
+});
 
 
 // ============================================================

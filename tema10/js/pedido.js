@@ -1,16 +1,15 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Eduard Sebastian Butuza
   pedido.js: el MODELO del pedido, con dos patrones:
   · SINGLETON: un solo pedido para toda la página, el que devuelve Pedido.obtener();
   · OBSERVADOR: quien quiera enterarse de los cambios se suscribe, y el pedido le avisa.
   El pedido no sabe nada de la página: en este archivo no hay ni un querySelector.
-  Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
 */
 
 export class Pedido {
 
   // ============================================================
-  // Singleton (viene hecho): pida quien lo pida, siempre el mismo pedido
+  // Singleton: pida quien lo pida, siempre se obtiene el mismo pedido.
   // ============================================================
 
   static instancia = null;                     // propiedad de la clase, no de cada pedido
@@ -41,7 +40,7 @@ export class Pedido {
   }
 
 
-  // Ya están hechos: los cambios del pedido. Cada uno avisa al terminar
+  // Cada cambio del pedido avisa a los observadores al terminar.
   anadir(bebida) {
     this.bebidas.push(bebida);
     this.notificar();

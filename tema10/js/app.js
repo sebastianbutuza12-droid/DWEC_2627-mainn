@@ -1,14 +1,11 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Eduard Sebastian Butuza
   Cafetería con patrones.
 
   app.js es el CONTROLADOR: escucha a la página y le pide cosas al modelo (el pedido).
   No pinta nada: la vista se entera sola de los cambios, porque está suscrita al pedido.
 
-  Cómo usar esta plantilla:
-  · Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
-  · Ábrela con Live Server: con doble clic (file://) los módulos no cargan.
-  · Hasta que hagas el ejercicio 1, la consola dice «Pedido is not defined»: es lo primero que arreglas.
+  Controla la carta y conecta el modelo del pedido con la vista.
 */
 
 // ============================================================
@@ -23,7 +20,7 @@ console.log("app.js cargado como módulo");
 
 
 // ============================================================
-// El pedido único (Singleton): pida quien lo pida, siempre el mismo (viene hecho)
+// El pedido único (Singleton): toda la página trabaja con la misma instancia.
 // ============================================================
 
 const pedido = Pedido.obtener();
@@ -40,7 +37,7 @@ pedido.suscribir(firmar);
 
 
 // ============================================================
-// Añadir una bebida: la fábrica y los decoradores (viene hecho)
+// Añadir una bebida usando la fábrica y los decoradores.
 // ============================================================
 
 document.querySelector("#carta").addEventListener("submit", (e) => {
@@ -61,7 +58,7 @@ document.querySelector("#carta").addEventListener("submit", (e) => {
 
 
 // ============================================================
-// Quitar y vaciar: el controlador solo toca el modelo (viene hecho)
+// Quitar y vaciar: el controlador solo modifica el modelo.
 // ============================================================
 
 // Delegación: un solo manejador para los botones × de todas las líneas

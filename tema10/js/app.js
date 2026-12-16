@@ -15,10 +15,9 @@
 // Ejercicio 1 · Módulos: lo que usa el controlador
 // ============================================================
 
-// TODO: en index.html, cambia el <script> por un módulo: type="module" (y quita defer).
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
-import { pintarPedido, pintarContador, anotar } from "./vista.js";
+import { pintarPedido, pintarContador, anotar, firmar } from "./vista.js";
 
 console.log("app.js cargado como módulo");
 
@@ -37,8 +36,7 @@ const pedido = Pedido.obtener();
 pedido.suscribir(pintarPedido);
 pedido.suscribir(pintarContador);
 pedido.suscribir(anotar);
-
-// La firma se suscribirá cuando firmar() esté implementada y exportada desde vista.js.
+pedido.suscribir(firmar);
 
 
 // ============================================================
